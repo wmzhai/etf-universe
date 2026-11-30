@@ -13,8 +13,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A missing issuer distribution yield stays null. Non-finite, negative, or still-too-large values are dropped instead of stored as zero.
 - SEC yield and expense ratio stay issuer percent points and are not copied into the distribution yield.
 
+### Removed
+
+- Removed `ARKF`, `ARKG`, `ARKK`, `ARKQ`, `ARKW`, and `ARKX`. Their published holdings files no longer track the current portfolios.
+- Removed `OIH` (VanEck Oil Services ETF).
+
 ### Added
 
+- Added `SCHD` (Schwab U.S. Dividend Equity ETF) and `SCHG` (Schwab U.S. Large-Cap Growth ETF) with a Schwab research-holdings adapter.
 - Added `VTI` (Vanguard Total Stock Market ETF) with a Vanguard fund-profile adapter.
 - Added `IWC` (iShares Micro-Cap ETF) on the existing iShares adapter.
 

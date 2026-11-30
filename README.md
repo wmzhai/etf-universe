@@ -24,12 +24,6 @@ Fetch commands also emit runtime logs to `stderr`, including upstream request UR
 ## Supported ETFs
 
 <!-- supported-etfs:start -->
-`ARKF`
-`ARKG`
-`ARKK`
-`ARKQ`
-`ARKW`
-`ARKX`
 `DIA`
 `FDN`
 `IGV`
@@ -40,10 +34,11 @@ Fetch commands also emit runtime logs to `stderr`, including upstream request UR
 `IYT`
 `KBE`
 `KRE`
-`OIH`
 `QQEW`
 `QQQ`
 `RSP`
+`SCHD`
+`SCHG`
 `SMH`
 `SOXX`
 `SPMO`
@@ -95,4 +90,5 @@ Release notes are recorded in [CHANGELOG.md](CHANGELOG.md).
 - Each fetch delivers only the latest snapshot published by the provider; historical snapshots must be stored externally.
 - Invesco-backed ETFs require the Chromium browser because their holdings data is discovered in a Playwright browser context rather than a static CSV or XLSX endpoint.
 - Vanguard holdings come from the public fund-profile JSON. The issuer publishes that portfolio on its as-of date, which is typically month-end rather than a daily file.
+- Schwab holdings come from the public Schwab research holdings module. Profile fields are read from the Schwab ETF summary page when that page is available.
 - Non-Invesco ETFs are fetched concurrently, but Invesco ETFs still run serially inside one browser session.
