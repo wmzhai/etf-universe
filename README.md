@@ -34,9 +34,7 @@ Fetch commands also emit runtime logs to `stderr`, including upstream request UR
 `IYT`
 `KBE`
 `KRE`
-`QQEW`
 `QQQ`
-`RSP`
 `SCHD`
 `SCHG`
 `SMH`

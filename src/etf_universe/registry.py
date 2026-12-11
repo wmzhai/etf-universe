@@ -35,9 +35,7 @@ ETF_SPECS: dict[str, EtfSpec] = {
     "IYT": EtfSpec("IYT", "Layer 2", "iShares", "ishares", "https://www.ishares.com/us/products/239501/ishares-transportation-average-etf/1467271812596.ajax?fileType=csv"),
     "FDN": EtfSpec("FDN", "Layer 2", "First Trust", "first_trust", "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=FDN"),
     "SOXX": EtfSpec("SOXX", "Layer 2", "iShares", "ishares", "https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf/1467271812596.ajax?fileType=csv"),
-    "RSP": EtfSpec("RSP", "Breadth", "Invesco", "invesco", "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-equal-weight-etf.html"),
     "SPMO": EtfSpec("SPMO", "Breadth", "Invesco", "invesco", "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html"),
-    "QQEW": EtfSpec("QQEW", "Breadth", "First Trust", "first_trust", "https://www.ftportfolios.com/Retail/Etf/EtfHoldings.aspx?Ticker=QQEW"),
 }
 
 

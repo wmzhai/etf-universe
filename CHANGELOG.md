@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Removed `ARKF`, `ARKG`, `ARKK`, `ARKQ`, `ARKW`, and `ARKX`. Their published holdings files no longer track the current portfolios.
 - Removed `OIH` (VanEck Oil Services ETF).
+- Removed `RSP` (Invesco S&P 500 Equal Weight ETF) and `QQEW` (First Trust Nasdaq-100 Select Equal Weight ETF) to deduplicate the registry against `SPY` and `QQQ`.
 
 ### Added
 

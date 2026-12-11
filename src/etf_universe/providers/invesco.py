@@ -22,11 +22,10 @@ from etf_universe.runtime_logging import elapsed_ms, log_event
 
 INVESCO_FUND_NAMES = {
     "QQQ": "Invesco QQQ ETF",
-    "RSP": "Invesco S&P 500 Equal Weight ETF",
     "SPMO": "Invesco S&P 500 Momentum ETF",
 }
 
-INVESCO_ISIN_API_SYMBOLS = frozenset({"RSP", "SPMO"})
+INVESCO_ISIN_API_SYMBOLS = frozenset({"SPMO"})
 
 
 def browser_fetch_json(page: Page, api_url: str) -> dict[str, Any]:
@@ -51,7 +50,7 @@ def browser_fetch_json(page: Page, api_url: str) -> dict[str, Any]:
     return json.loads(result["text"])
 
 
-def build_rsp_api_url(isin: str) -> str:
+def build_isin_api_url(isin: str) -> str:
     cleaned = isin.strip()
     if len(cleaned) < 11:
         raise ValueError("Unable to derive CUSIP from Invesco ISIN")
@@ -153,7 +152,7 @@ def fetch_invesco(spec: EtfSpec, page: Page) -> FetchResult:
         isin = locator.get_attribute("content")
         if not isin:
             raise ValueError(f"Unable to find {spec.symbol} ISIN")
-        api_url = build_rsp_api_url(isin)
+        api_url = build_isin_api_url(isin)
     else:
         raise ValueError(f"Unsupported Invesco symbol: {spec.symbol}")
 

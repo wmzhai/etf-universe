@@ -7,7 +7,7 @@ import pytest
 from etf_universe.contracts import EtfSpec
 from etf_universe.providers.invesco import (
     browser_fetch_json,
-    build_rsp_api_url,
+    build_isin_api_url,
     close_browser,
     fetch_invesco,
     launch_browser,
@@ -65,9 +65,9 @@ def make_spec(symbol: str) -> EtfSpec:
     )
 
 
-def test_build_rsp_api_url_uses_isin_to_derive_cusip() -> None:
-    assert build_rsp_api_url("US46137V3574").endswith(
-        "/46137V357/holdings/fund?idType=cusip&productType=ETF"
+def test_build_isin_api_url_uses_isin_to_derive_cusip() -> None:
+    assert build_isin_api_url("US46138E3392").endswith(
+        "/46138E339/holdings/fund?idType=cusip&productType=ETF"
     )
 
 
@@ -171,7 +171,6 @@ def test_fetch_invesco_qqq_uses_data_holding_api(monkeypatch: pytest.MonkeyPatch
 @pytest.mark.parametrize(
     ("symbol", "isin"),
     [
-        ("RSP", " US46137V3574 "),
         ("SPMO", " US46138E3392 "),
     ],
 )
@@ -190,7 +189,7 @@ def test_fetch_invesco_isin_symbols_derive_api_url(
     monkeypatch.setattr("etf_universe.providers.invesco.browser_fetch_json", fake_browser_fetch_json)
     result = fetch_invesco(make_spec(symbol), page)
 
-    expected = build_rsp_api_url(isin)
+    expected = build_isin_api_url(isin)
     assert captured["api_url"] == expected
     assert result.source_url == expected
     assert locator.wait_calls == [{"state": "attached", "timeout": 60000}]
